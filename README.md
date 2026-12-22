@@ -65,6 +65,16 @@ $env:JWT_SECRET="一串32位以上的随机字母数字"
 
 启动后后端监听 `http://localhost:8080`，接口文档在 `http://localhost:8080/doc.html`。
 
+## Docker 一键部署
+
+根目录新建 .env，填 DB_PASSWORD 和 JWT_SECRET 两行，然后：
+
+```bash
+docker compose up --build
+```
+
+MySQL 和后端一起启动，后端监听 8080。
+
 ## 演示账号
 
 初始化数据自带演示账号，密码统一为 `123456`，正式使用前请先修改：
