@@ -172,6 +172,7 @@ class InventoryControllerTests {
         req.setCheckUserId(8L);
 
         mockMvc.perform(post("/api/inventory/10/check")
+                        .requestAttr("userId", 8L)
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(objectMapper.writeValueAsString(req)))
                 .andExpect(status().isOk())

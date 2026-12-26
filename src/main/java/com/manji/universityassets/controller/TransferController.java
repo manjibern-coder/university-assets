@@ -1,11 +1,13 @@
 package com.manji.universityassets.controller;
 
 import com.baomidou.mybatisplus.core.metadata.IPage;
+import com.manji.universityassets.common.AuthUtils;
 import com.manji.universityassets.common.R;
 import com.manji.universityassets.dto.TransferActionRequest;
 import com.manji.universityassets.dto.TransferCreateRequest;
 import com.manji.universityassets.entity.AssetTransfer;
 import com.manji.universityassets.service.TransferService;
+import jakarta.servlet.http.HttpServletRequest;
 import lombok.RequiredArgsConstructor;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -23,7 +25,10 @@ public class TransferController {
     private final TransferService transferService;
 
     @PostMapping
-    public R<AssetTransfer> create(@RequestBody TransferCreateRequest request) {
+    public R<AssetTransfer> create(@RequestBody TransferCreateRequest request, HttpServletRequest httpRequest) {
+        if (request != null) {
+            request.setApplyUserId(AuthUtils.getCurrentUserId(httpRequest));
+        }
         return transferService.createTransfer(request);
     }
 
@@ -31,9 +36,9 @@ public class TransferController {
     public R<AssetTransfer> send(
             @PathVariable Long id,
             @RequestParam(required = false) Long operatorId,
-            @RequestBody(required = false) TransferActionRequest request) {
-        Long resolvedOperatorId = operatorId != null ? operatorId : (request != null ? request.getOperatorId() : null);
-        return transferService.sendTransfer(id, resolvedOperatorId);
+            @RequestBody(required = false) TransferActionRequest request,
+            HttpServletRequest httpRequest) {
+        return transferService.sendTransfer(id, AuthUtils.getCurrentUserId(httpRequest));
     }
 
     @PostMapping("/{id}/receive")
@@ -41,19 +46,19 @@ public class TransferController {
             @PathVariable Long id,
             @RequestParam(required = false) Long operatorId,
             @RequestParam(required = false) String storageLocation,
-            @RequestBody(required = false) TransferActionRequest request) {
-        Long resolvedOperatorId = operatorId != null ? operatorId : (request != null ? request.getOperatorId() : null);
+            @RequestBody(required = false) TransferActionRequest request,
+            HttpServletRequest httpRequest) {
         String resolvedLocation = storageLocation != null ? storageLocation : (request != null ? request.getStorageLocation() : null);
-        return transferService.receiveTransfer(id, resolvedOperatorId, resolvedLocation);
+        return transferService.receiveTransfer(id, AuthUtils.getCurrentUserId(httpRequest), resolvedLocation);
     }
 
     @PostMapping("/{id}/reject")
     public R<AssetTransfer> reject(
             @PathVariable Long id,
             @RequestParam(required = false) Long operatorId,
-            @RequestBody(required = false) TransferActionRequest request) {
-        Long resolvedOperatorId = operatorId != null ? operatorId : (request != null ? request.getOperatorId() : null);
-        return transferService.rejectTransfer(id, resolvedOperatorId);
+            @RequestBody(required = false) TransferActionRequest request,
+            HttpServletRequest httpRequest) {
+        return transferService.rejectTransfer(id, AuthUtils.getCurrentUserId(httpRequest));
     }
 
     @GetMapping

@@ -81,6 +81,7 @@ class BorrowControllerTests {
         req.setPurpose("实验测试使用");
 
         mockMvc.perform(post("/api/borrow")
+                        .requestAttr("userId", 5L)
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(objectMapper.writeValueAsString(req)))
                 .andExpect(status().isOk())
@@ -104,6 +105,7 @@ class BorrowControllerTests {
         req.setExpectedReturnDate(LocalDate.now().plusDays(7));
 
         mockMvc.perform(post("/api/borrow")
+                        .requestAttr("userId", 5L)
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(objectMapper.writeValueAsString(req)))
                 .andExpect(status().isOk())
@@ -137,6 +139,7 @@ class BorrowControllerTests {
         req.setOperatorId(9L);
 
         mockMvc.perform(post("/api/borrow/6/confirm")
+                        .requestAttr("userId", 9L)
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(objectMapper.writeValueAsString(req)))
                 .andExpect(status().isOk())

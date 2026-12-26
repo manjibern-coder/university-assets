@@ -88,6 +88,7 @@ class TransferControllerTests {
         req.setReason("学院教学需要");
 
         mockMvc.perform(post("/api/transfer")
+                        .requestAttr("userId", 1L)
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(objectMapper.writeValueAsString(req)))
                 .andExpect(status().isOk())
@@ -115,6 +116,7 @@ class TransferControllerTests {
         req.setApplyUserId(1L);
 
         mockMvc.perform(post("/api/transfer")
+                        .requestAttr("userId", 1L)
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(objectMapper.writeValueAsString(req)))
                 .andExpect(status().isOk())
@@ -148,6 +150,7 @@ class TransferControllerTests {
         req.setOperatorId(9L);
 
         mockMvc.perform(post("/api/transfer/3/send")
+                        .requestAttr("userId", 9L)
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(objectMapper.writeValueAsString(req)))
                 .andExpect(status().isOk())
@@ -191,6 +194,7 @@ class TransferControllerTests {
         req.setStorageLocation("实验楼302");
 
         mockMvc.perform(post("/api/transfer/3/receive")
+                        .requestAttr("userId", 8L)
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(objectMapper.writeValueAsString(req)))
                 .andExpect(status().isOk())
@@ -234,6 +238,7 @@ class TransferControllerTests {
         req.setOperatorId(8L);
 
         mockMvc.perform(post("/api/transfer/3/reject")
+                        .requestAttr("userId", 8L)
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(objectMapper.writeValueAsString(req)))
                 .andExpect(status().isOk())

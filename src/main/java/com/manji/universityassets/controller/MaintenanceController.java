@@ -1,11 +1,13 @@
 package com.manji.universityassets.controller;
 
 import com.baomidou.mybatisplus.core.metadata.IPage;
+import com.manji.universityassets.common.AuthUtils;
 import com.manji.universityassets.common.R;
 import com.manji.universityassets.dto.MaintenanceActionRequest;
 import com.manji.universityassets.dto.MaintenanceCreateRequest;
 import com.manji.universityassets.entity.AssetMaintenance;
 import com.manji.universityassets.service.MaintenanceService;
+import jakarta.servlet.http.HttpServletRequest;
 import lombok.RequiredArgsConstructor;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -25,7 +27,10 @@ public class MaintenanceController {
     private final MaintenanceService maintenanceService;
 
     @PostMapping
-    public R<AssetMaintenance> create(@RequestBody MaintenanceCreateRequest request) {
+    public R<AssetMaintenance> create(@RequestBody MaintenanceCreateRequest request, HttpServletRequest httpRequest) {
+        if (request != null) {
+            request.setReportUserId(AuthUtils.getCurrentUserId(httpRequest));
+        }
         return maintenanceService.createMaintenance(request);
     }
 
@@ -33,9 +38,9 @@ public class MaintenanceController {
     public R<AssetMaintenance> accept(
             @PathVariable Long id,
             @RequestParam(required = false) Long operatorId,
-            @RequestBody(required = false) MaintenanceActionRequest request) {
-        Long resolvedOperatorId = operatorId != null ? operatorId : (request != null ? request.getOperatorId() : null);
-        return maintenanceService.acceptMaintenance(id, resolvedOperatorId);
+            @RequestBody(required = false) MaintenanceActionRequest request,
+            HttpServletRequest httpRequest) {
+        return maintenanceService.acceptMaintenance(id, AuthUtils.getCurrentUserId(httpRequest));
     }
 
     @PostMapping("/{id}/finish")
@@ -44,11 +49,11 @@ public class MaintenanceController {
             @RequestParam(required = false) Long operatorId,
             @RequestParam(required = false) Integer acceptResult,
             @RequestParam(required = false) BigDecimal repairCost,
-            @RequestBody(required = false) MaintenanceActionRequest request) {
-        Long resolvedOperatorId = operatorId != null ? operatorId : (request != null ? request.getOperatorId() : null);
+            @RequestBody(required = false) MaintenanceActionRequest request,
+            HttpServletRequest httpRequest) {
         Integer resolvedResult = acceptResult != null ? acceptResult : (request != null ? request.getAcceptResult() : null);
         BigDecimal resolvedCost = repairCost != null ? repairCost : (request != null ? request.getRepairCost() : null);
-        return maintenanceService.finishMaintenance(id, resolvedOperatorId, resolvedResult, resolvedCost);
+        return maintenanceService.finishMaintenance(id, AuthUtils.getCurrentUserId(httpRequest), resolvedResult, resolvedCost);
     }
 
     @GetMapping

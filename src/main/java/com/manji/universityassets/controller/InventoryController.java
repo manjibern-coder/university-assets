@@ -1,12 +1,14 @@
 package com.manji.universityassets.controller;
 
 import com.baomidou.mybatisplus.core.metadata.IPage;
+import com.manji.universityassets.common.AuthUtils;
 import com.manji.universityassets.common.R;
 import com.manji.universityassets.dto.InventoryCheckRequest;
 import com.manji.universityassets.dto.InventoryCreateRequest;
 import com.manji.universityassets.entity.AssetInventory;
 import com.manji.universityassets.entity.AssetInventoryDetail;
 import com.manji.universityassets.service.InventoryService;
+import jakarta.servlet.http.HttpServletRequest;
 import lombok.RequiredArgsConstructor;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -48,7 +50,11 @@ public class InventoryController {
     @PostMapping("/{id}/check")
     public R<AssetInventoryDetail> check(
             @PathVariable Long id,
-            @RequestBody InventoryCheckRequest request) {
+            @RequestBody InventoryCheckRequest request,
+            HttpServletRequest httpRequest) {
+        if (request != null) {
+            request.setCheckUserId(AuthUtils.getCurrentUserId(httpRequest));
+        }
         return inventoryService.checkAsset(id, request);
     }
 

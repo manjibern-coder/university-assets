@@ -20,17 +20,17 @@ public class OptionController {
 
     @GetMapping("/departments")
     public R<List<Map<String, Object>>> departments() {
-        return R.ok(jdbcTemplate.queryForList("SELECT id, dept_name AS deptName FROM sys_dept ORDER BY id"));
+        return R.ok(jdbcTemplate.queryForList("SELECT id, dept_name AS deptName FROM sys_dept WHERE deleted = 0 ORDER BY id"));
     }
 
     @GetMapping("/categories")
     public R<List<Map<String, Object>>> categories() {
-        return R.ok(jdbcTemplate.queryForList("SELECT id, category_name AS categoryName FROM asset_category ORDER BY id"));
+        return R.ok(jdbcTemplate.queryForList("SELECT id, category_name AS categoryName FROM asset_category WHERE deleted = 0 ORDER BY id"));
     }
 
     @GetMapping("/users")
     public R<List<Map<String, Object>>> users() {
-        return R.ok(jdbcTemplate.queryForList("SELECT id, username, real_name AS realName, dept_id AS deptId FROM sys_user ORDER BY id"));
+        return R.ok(jdbcTemplate.queryForList("SELECT id, username, real_name AS realName, dept_id AS deptId FROM sys_user WHERE deleted = 0 AND status = 1 ORDER BY id"));
     }
 
     @GetMapping("/assets/{id}/flow-logs")

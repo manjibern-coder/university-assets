@@ -89,6 +89,7 @@ class DisposalControllerTests {
         req.setApplyUserId(5L);
 
         mockMvc.perform(post("/api/disposal")
+                        .requestAttr("userId", 5L)
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(objectMapper.writeValueAsString(req)))
                 .andExpect(status().isOk())
@@ -129,6 +130,7 @@ class DisposalControllerTests {
         req.setOperatorId(7L);
 
         mockMvc.perform(post("/api/disposal/2/approve")
+                        .requestAttr("userId", 7L)
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(objectMapper.writeValueAsString(req)))
                 .andExpect(status().isOk())
@@ -137,6 +139,7 @@ class DisposalControllerTests {
                 .andExpect(jsonPath("$.data.deptApproveUserId").value(7));
 
         mockMvc.perform(post("/api/disposal/2/approve")
+                        .requestAttr("userId", 7L)
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(objectMapper.writeValueAsString(req)))
                 .andExpect(status().isOk())
@@ -172,6 +175,7 @@ class DisposalControllerTests {
         req.setResidualValue(new BigDecimal("200.00"));
 
         mockMvc.perform(post("/api/disposal/2/approve")
+                        .requestAttr("userId", 9L)
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(objectMapper.writeValueAsString(req)))
                 .andExpect(status().isOk())
@@ -200,6 +204,7 @@ class DisposalControllerTests {
         req.setOperatorId(9L);
 
         mockMvc.perform(post("/api/disposal/2/approve")
+                        .requestAttr("userId", 9L)
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(objectMapper.writeValueAsString(req)))
                 .andExpect(status().isOk())
@@ -228,6 +233,7 @@ class DisposalControllerTests {
         req.setOperatorId(8L);
 
         mockMvc.perform(post("/api/disposal/2/reject")
+                        .requestAttr("userId", 8L)
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(objectMapper.writeValueAsString(req)))
                 .andExpect(status().isOk())

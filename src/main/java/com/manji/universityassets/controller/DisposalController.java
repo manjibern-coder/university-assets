@@ -1,11 +1,13 @@
 package com.manji.universityassets.controller;
 
 import com.baomidou.mybatisplus.core.metadata.IPage;
+import com.manji.universityassets.common.AuthUtils;
 import com.manji.universityassets.common.R;
 import com.manji.universityassets.dto.DisposalActionRequest;
 import com.manji.universityassets.dto.DisposalCreateRequest;
 import com.manji.universityassets.entity.AssetDisposal;
 import com.manji.universityassets.service.DisposalService;
+import jakarta.servlet.http.HttpServletRequest;
 import lombok.RequiredArgsConstructor;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -25,7 +27,10 @@ public class DisposalController {
     private final DisposalService disposalService;
 
     @PostMapping
-    public R<AssetDisposal> create(@RequestBody DisposalCreateRequest request) {
+    public R<AssetDisposal> create(@RequestBody DisposalCreateRequest request, HttpServletRequest httpRequest) {
+        if (request != null) {
+            request.setApplyUserId(AuthUtils.getCurrentUserId(httpRequest));
+        }
         return disposalService.createDisposal(request);
     }
 
@@ -34,19 +39,19 @@ public class DisposalController {
             @PathVariable Long id,
             @RequestParam(required = false) Long operatorId,
             @RequestParam(required = false) BigDecimal residualValue,
-            @RequestBody(required = false) DisposalActionRequest request) {
-        Long resolvedOperatorId = operatorId != null ? operatorId : (request != null ? request.getOperatorId() : null);
+            @RequestBody(required = false) DisposalActionRequest request,
+            HttpServletRequest httpRequest) {
         BigDecimal resolvedResidual = residualValue != null ? residualValue : (request != null ? request.getResidualValue() : null);
-        return disposalService.approveDisposal(id, resolvedOperatorId, resolvedResidual);
+        return disposalService.approveDisposal(id, AuthUtils.getCurrentUserId(httpRequest), resolvedResidual);
     }
 
     @PostMapping("/{id}/reject")
     public R<AssetDisposal> reject(
             @PathVariable Long id,
             @RequestParam(required = false) Long operatorId,
-            @RequestBody(required = false) DisposalActionRequest request) {
-        Long resolvedOperatorId = operatorId != null ? operatorId : (request != null ? request.getOperatorId() : null);
-        return disposalService.rejectDisposal(id, resolvedOperatorId);
+            @RequestBody(required = false) DisposalActionRequest request,
+            HttpServletRequest httpRequest) {
+        return disposalService.rejectDisposal(id, AuthUtils.getCurrentUserId(httpRequest));
     }
 
     @GetMapping

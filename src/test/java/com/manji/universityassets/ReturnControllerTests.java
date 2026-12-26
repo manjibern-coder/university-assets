@@ -98,6 +98,7 @@ class ReturnControllerTests {
         req.setConditionType(1);
 
         mockMvc.perform(post("/api/return")
+                        .requestAttr("userId", 5L)
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(objectMapper.writeValueAsString(req)))
                 .andExpect(status().isOk())
@@ -124,6 +125,7 @@ class ReturnControllerTests {
         req.setConditionType(1);
 
         mockMvc.perform(post("/api/return")
+                        .requestAttr("userId", 5L)
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(objectMapper.writeValueAsString(req)))
                 .andExpect(status().isOk())
@@ -152,6 +154,7 @@ class ReturnControllerTests {
         req.setConditionType(1);
 
         mockMvc.perform(post("/api/return")
+                        .requestAttr("userId", 5L)
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(objectMapper.writeValueAsString(req)))
                 .andExpect(status().isOk())
@@ -181,6 +184,7 @@ class ReturnControllerTests {
         req.setConditionType(1);
 
         mockMvc.perform(post("/api/return")
+                        .requestAttr("userId", 5L)
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(objectMapper.writeValueAsString(req)))
                 .andExpect(status().isOk())
@@ -220,6 +224,7 @@ class ReturnControllerTests {
         req.setOperatorId(9L);
 
         mockMvc.perform(post("/api/return/7/confirm")
+                        .requestAttr("userId", 9L)
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(objectMapper.writeValueAsString(req)))
                 .andExpect(status().isOk())
@@ -280,6 +285,7 @@ class ReturnControllerTests {
         req.setOperatorId(9L);
 
         mockMvc.perform(post("/api/return/8/confirm")
+                        .requestAttr("userId", 9L)
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(objectMapper.writeValueAsString(req)))
                 .andExpect(status().isOk())

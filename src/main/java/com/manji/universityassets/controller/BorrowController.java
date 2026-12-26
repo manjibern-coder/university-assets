@@ -1,11 +1,13 @@
 package com.manji.universityassets.controller;
 
 import com.baomidou.mybatisplus.core.metadata.IPage;
+import com.manji.universityassets.common.AuthUtils;
 import com.manji.universityassets.common.R;
 import com.manji.universityassets.dto.BorrowConfirmRequest;
 import com.manji.universityassets.dto.BorrowCreateRequest;
 import com.manji.universityassets.entity.AssetBorrow;
 import com.manji.universityassets.service.BorrowService;
+import jakarta.servlet.http.HttpServletRequest;
 import lombok.RequiredArgsConstructor;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -23,7 +25,10 @@ public class BorrowController {
     private final BorrowService borrowService;
 
     @PostMapping
-    public R<AssetBorrow> create(@RequestBody BorrowCreateRequest request) {
+    public R<AssetBorrow> create(@RequestBody BorrowCreateRequest request, HttpServletRequest httpRequest) {
+        if (request != null) {
+            request.setBorrowUserId(AuthUtils.getCurrentUserId(httpRequest));
+        }
         return borrowService.createBorrow(request);
     }
 
@@ -31,9 +36,9 @@ public class BorrowController {
     public R<AssetBorrow> confirm(
             @PathVariable Long id,
             @RequestParam(required = false) Long operatorId,
-            @RequestBody(required = false) BorrowConfirmRequest request) {
-        Long resolvedOperatorId = operatorId != null ? operatorId : (request != null ? request.getOperatorId() : null);
-        return borrowService.confirmBorrow(id, resolvedOperatorId);
+            @RequestBody(required = false) BorrowConfirmRequest request,
+            HttpServletRequest httpRequest) {
+        return borrowService.confirmBorrow(id, AuthUtils.getCurrentUserId(httpRequest));
     }
 
     @GetMapping

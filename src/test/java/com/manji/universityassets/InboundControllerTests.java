@@ -77,6 +77,7 @@ class InboundControllerTests {
         req.setOperatorId(1L);
 
         mockMvc.perform(post("/api/inbound")
+                        .requestAttr("userId", 1L)
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(objectMapper.writeValueAsString(req)))
                 .andExpect(status().isOk())
@@ -99,6 +100,7 @@ class InboundControllerTests {
         req.setOperatorId(1L);
 
         mockMvc.perform(post("/api/inbound")
+                        .requestAttr("userId", 1L)
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(objectMapper.writeValueAsString(req)))
                 .andExpect(status().isOk())
@@ -129,6 +131,7 @@ class InboundControllerTests {
         req.setOperatorId(8L);
 
         mockMvc.perform(post("/api/inbound/5/accept")
+                        .requestAttr("userId", 8L)
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(objectMapper.writeValueAsString(req)))
                 .andExpect(status().isOk())

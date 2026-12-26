@@ -1,11 +1,13 @@
 package com.manji.universityassets.controller;
 
 import com.baomidou.mybatisplus.core.metadata.IPage;
+import com.manji.universityassets.common.AuthUtils;
 import com.manji.universityassets.common.R;
 import com.manji.universityassets.dto.InboundAcceptRequest;
 import com.manji.universityassets.dto.InboundCreateRequest;
 import com.manji.universityassets.entity.AssetInbound;
 import com.manji.universityassets.service.InboundService;
+import jakarta.servlet.http.HttpServletRequest;
 import lombok.RequiredArgsConstructor;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -23,7 +25,10 @@ public class InboundController {
     private final InboundService inboundService;
 
     @PostMapping
-    public R<AssetInbound> create(@RequestBody InboundCreateRequest request) {
+    public R<AssetInbound> create(@RequestBody InboundCreateRequest request, HttpServletRequest httpRequest) {
+        if (request != null) {
+            request.setOperatorId(AuthUtils.getCurrentUserId(httpRequest));
+        }
         return inboundService.createInbound(request);
     }
 
@@ -31,9 +36,9 @@ public class InboundController {
     public R<AssetInbound> accept(
             @PathVariable Long id,
             @RequestParam(required = false) Long operatorId,
-            @RequestBody(required = false) InboundAcceptRequest request) {
-        Long resolvedOperatorId = operatorId != null ? operatorId : (request != null ? request.getOperatorId() : null);
-        return inboundService.acceptInbound(id, resolvedOperatorId);
+            @RequestBody(required = false) InboundAcceptRequest request,
+            HttpServletRequest httpRequest) {
+        return inboundService.acceptInbound(id, AuthUtils.getCurrentUserId(httpRequest));
     }
 
     @GetMapping

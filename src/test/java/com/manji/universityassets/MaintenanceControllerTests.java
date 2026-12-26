@@ -89,6 +89,7 @@ class MaintenanceControllerTests {
         req.setRepairCompany("联想售后");
 
         mockMvc.perform(post("/api/maintenance")
+                        .requestAttr("userId", 5L)
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(objectMapper.writeValueAsString(req)))
                 .andExpect(status().isOk())
@@ -114,6 +115,7 @@ class MaintenanceControllerTests {
         req.setFaultDesc("无法开机");
 
         mockMvc.perform(post("/api/maintenance")
+                        .requestAttr("userId", 5L)
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(objectMapper.writeValueAsString(req)))
                 .andExpect(status().isOk())
@@ -145,6 +147,7 @@ class MaintenanceControllerTests {
         req.setOperatorId(9L);
 
         mockMvc.perform(post("/api/maintenance/4/accept")
+                        .requestAttr("userId", 9L)
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(objectMapper.writeValueAsString(req)))
                 .andExpect(status().isOk())
@@ -184,6 +187,7 @@ class MaintenanceControllerTests {
         req.setRepairCost(new BigDecimal("350.00"));
 
         mockMvc.perform(post("/api/maintenance/4/finish")
+                        .requestAttr("userId", 8L)
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(objectMapper.writeValueAsString(req)))
                 .andExpect(status().isOk())
@@ -227,6 +231,7 @@ class MaintenanceControllerTests {
         req.setRepairCost(new BigDecimal("100.00"));
 
         mockMvc.perform(post("/api/maintenance/4/finish")
+                        .requestAttr("userId", 8L)
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(objectMapper.writeValueAsString(req)))
                 .andExpect(status().isOk())
@@ -261,6 +266,7 @@ class MaintenanceControllerTests {
         req.setRepairCost(new BigDecimal("50.00"));
 
         mockMvc.perform(post("/api/maintenance/4/finish")
+                        .requestAttr("userId", 8L)
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(objectMapper.writeValueAsString(req)))
                 .andExpect(status().isOk())

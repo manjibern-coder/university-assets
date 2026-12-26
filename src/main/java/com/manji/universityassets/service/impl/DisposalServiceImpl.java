@@ -21,6 +21,7 @@ import org.springframework.util.StringUtils;
 
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
+import java.util.Objects;
 
 @Service
 @RequiredArgsConstructor
@@ -97,16 +98,25 @@ public class DisposalServiceImpl implements DisposalService {
         int currentStatus = disposal.getStatus();
 
         if (currentStatus == DISPOSAL_STATUS_LEVEL1) {
+            if (disposal.getDeptApproveUserId() != null) {
+                return R.fail("一级审批已完成，不能重复审批");
+            }
             disposal.setDeptApproveUserId(operatorId);
             disposal.setDeptApproveTime(now);
             disposal.setStatus(DISPOSAL_STATUS_LEVEL2);
             assetDisposalMapper.updateById(disposal);
         } else if (currentStatus == DISPOSAL_STATUS_LEVEL2) {
+            if (disposal.getAssetApproveUserId() != null) {
+                return R.fail("二级审批已完成，不能重复审批");
+            }
             disposal.setAssetApproveUserId(operatorId);
             disposal.setAssetApproveTime(now);
             disposal.setStatus(DISPOSAL_STATUS_LEVEL3);
             assetDisposalMapper.updateById(disposal);
         } else {
+            if (disposal.getSchoolApproveUserId() != null) {
+                return R.fail("三级审批已完成，不能重复审批");
+            }
             disposal.setSchoolApproveUserId(operatorId);
             disposal.setSchoolApproveTime(now);
             disposal.setStatus(DISPOSAL_STATUS_APPROVED);
@@ -187,6 +197,9 @@ public class DisposalServiceImpl implements DisposalService {
                 && status != DISPOSAL_STATUS_LEVEL2
                 && status != DISPOSAL_STATUS_LEVEL3)) {
             return R.fail("处置单当前状态不允许审批操作");
+        }
+        if (Objects.equals(operatorId, disposal.getApplyUserId())) {
+            return R.fail("审批人不能与申请人相同");
         }
 
         AssetInfo asset = assetInfoMapper.selectById(disposal.getAssetId());
